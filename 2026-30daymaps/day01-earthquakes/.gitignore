@@ -1,0 +1,8 @@
+data/
+dem.npz
+faults.json
+frames/
+frames_ig/
+*.mp4
+still_*.png
+__pycache__/
