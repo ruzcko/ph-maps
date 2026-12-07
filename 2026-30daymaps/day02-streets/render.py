@@ -23,11 +23,11 @@ plt.rcParams['font.family'] = 'Barlow'
 CENTRES, ROADS, WATER_SHAPES = pickle.load(open(os.path.join(HERE, 'data/overture.pkl'), 'rb'))
 CITIES = list(CENTRES)  # columns: Luzon, Visayas, Mindanao
 BG, FG, MUTED, FOOT, TILE, WATER = '#0a0c11', '#ece8df', '#8d929b', '#6a6f78', '#111419', '#18293a'
-PINK, AMB, TEAL, GREY, LILAC = '#ff4f8b', '#ffb547', '#3fe0cf', '#6b707a', '#b39dff'
+PINK, AMB, TEAL, GREY, XGREY = '#ff4f8b', '#ffb547', '#3fe0cf', '#6b707a', '#b0b4bb'
 UNREACHED = matplotlib.colors.to_rgba('#262a32', 0.6)
 KEY = [('Main road', PINK), ('Secondary', AMB), ('Tertiary', TEAL), ('Local street', GREY)]
 DASH = (0, (3, 3))  # expressways: shown, but not walkable
-NOTE = '*3 cities each from Luzon, Visayas and Mindanao'
+NOTE = '*3 cities each from Luzon, Visayas and Mindanao    **Not walkable, not counted'
 CREDIT = 'Data: Overture Maps Foundation, © OpenStreetMap contributors'
 ICONS = {n: plt.imread(os.path.join(HERE, 'icons', f'brand-{n}.png')) for n in ('x', 'linkedin', 'instagram')}
 SPEED = 5.0      # km/h
@@ -107,8 +107,8 @@ def frame(fmt, mins, fn, fin=0.0):
         fig.add_artist(plt.Line2D([x0, x0 + 0.026], [y, y], color=col, lw=3))
         fig.text(x0 + 0.034, y, lab, color=MUTED, fontsize=12, va='center')
     y = Y(t0 + 8 + len(KEY) * 20)
-    fig.add_artist(plt.Line2D([x0, x0 + 0.026], [y, y], color=LILAC, lw=2, ls=DASH))
-    fig.text(x0 + 0.034, y, 'Expressway', color=MUTED, fontsize=12, va='center')
+    fig.add_artist(plt.Line2D([x0, x0 + 0.026], [y, y], color=XGREY, lw=2, ls=DASH))
+    fig.text(x0 + 0.034, y, 'Expressway**', color=MUTED, fontsize=12, va='center')
     dk = mins / 60 * SPEED; hh = HALF_W * th / tw
     for n, city in enumerate(CITIES):
         r, q = divmod(n, 3); x = M + q * (tw + gut); y = g0 + r * (th + rowgap)
@@ -123,7 +123,7 @@ def frame(fmt, mins, fn, fin=0.0):
         col = col.copy(); col[D > dk] = UNREACHED
         edge = (D <= dk) & (D > dk - 0.12); col[edge] = (1, 1, 1, 1)  # white walking front
         ax.add_collection(LineCollection(P, linewidths=np.where(edge, w * 1.8, w), colors=col, capstyle='round'))
-        ax.add_collection(LineCollection(expressways(city), linewidths=0.8, colors=[LILAC],
+        ax.add_collection(LineCollection(expressways(city), linewidths=0.8, colors=[XGREY],
                                          linestyles=[DASH], zorder=5))
         ax.plot([0], [0], 'o', color=FG, ms=3, zorder=9)
         ax.set_xlim(-HALF_W, HALF_W); ax.set_ylim(-hh, hh); ax.set_facecolor(TILE)
