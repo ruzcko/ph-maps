@@ -1,8 +1,8 @@
 # Day 4 · Clusters: Where Jollibees cluster
 
-An animated map of every Jollibee store in the Philippines. Each store is linked to every other store within a distance that grows from 0 to 2 km. Linked stores turn red, and the biggest cluster turns yellow. Between 0.9 and 1 km the biggest cluster jumps from 64 to 210 stores, and at 2 km it holds 422 stores spread across Metro Manila. It ends on the finding: 400 of the 1,200 stores, 1 in 3, are in Metro Manila, home to 1 in 8 Filipinos.
+An animated map of every Jollibee store in the Philippines. The stores pop in while a count rises to 1,200. Then it lights up the cities with the most stores in Luzon (Quezon City 102, Manila 57, Makati 44), the Visayas (Cebu City 30, Bacolod 17, Iloilo City 17) and Mindanao (Davao City 32, Cagayan de Oro 18, Zamboanga 13, General Santos 13). It ends on the finding: 400 of the 1,200 stores, 1 in 3, are in Metro Manila, home to 1 in 8 Filipinos.
 
-It renders two videos, 30 fps and about 23 seconds long:
+It renders two videos, 30 fps and about 26 seconds long:
 
 - 1080×1350 (4:5)
 - 1080×1920 (9:16), with text kept clear of the Reels and TikTok app overlays
@@ -27,7 +27,7 @@ ffmpeg -framerate 30 -i frames_ig/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p
 
 `data/jollibee.csv` lists 1,200 stores: Overture Maps places (release 2026-11-18.0) that Overture matched to the Jollibee brand, are a restaurant, and fall inside the Philippines, with the town and province each sits in. Jollibee reports over 1,300 stores in the Philippines at the end of 2025, so a small share of stores is missing. About 900 more places are named "Jollibee" without the brand match; most sit a few hundred metres from a matched store and are duplicates or closed stores, so they are left out.
 
-Distances are straight lines between stores. Metro Manila's share of the population comes from the 2024 census: 14,001,751 of 112,729,484.
+Island groups follow regions, with the Negros Island Region in the Visayas. Metro Manila's share of the population comes from the 2024 census: 14,001,751 of 112,729,484.
 
 ## Credits
 
