@@ -32,6 +32,7 @@ Add `--fps 15` for a quick preview.
 
 ## How it works
 
+- The cities are three each from Luzon, Visayas and Mindanao, one island group per column.
 - Roads within 0.07° of each centre come from Overture's transportation segments. Each tile shows ±5.2 km around the centre.
 - Street ends within 5 m are joined into one walking network. Expressways (`motorway`) are left out because pedestrians can't use them; footpaths and steps are left out because their coverage varies a lot between cities.
 - Walking starts at the street node nearest the centre, in the largest connected part of the network, and uses shortest paths (Dijkstra).
