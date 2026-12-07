@@ -24,7 +24,7 @@ ffmpeg -framerate 30 -i frames_ig/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p
 
 ## Data
 
-`data/top10.json` holds, for each of the ten names, its national rank, its share in every province (per million surnames) and the "1 in N" figure for its top province. These are province totals only.
+`data/top10.json` holds, for each of the ten names, its national rank, its share in every province (per million surnames) and the "1 in N" figure for its top province. These are province totals only, for 82 areas: 81 provinces with Maguindanao del Norte and del Sur counted together as Maguindanao (the surname data predates the 2022 split), plus Metro Manila.
 
 They are estimated from the surnames of local election candidates 2001–2025 and barangay officials 2023, with each town weighted by its population. Officials and candidates are not a random sample of residents, so treat the shares as estimates.
 
