@@ -1,3 +1,4 @@
 data/
 fonts/
 out/
+__pycache__/
