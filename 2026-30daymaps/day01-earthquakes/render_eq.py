@@ -27,7 +27,7 @@ BIG={1976:("Moro Gulf · M7.9 (1976)",-0.45,'right',0.0),1990:("Luzon · M7.7 (1
      2012:("Off Samar\nM7.6 (2012)",0.45,'left',0.0),2010:("580 km deep · M7.6 (2010)",-0.45,'right',0.35),1989:None}
 big=d[d.mag>=7.6].copy()
 VOLC=np.array([(17.311,121.104),(19.523,121.940),(14.07,121.48),(11.558,124.513),(12.770,124.05),(10.287,125.221),(18.222,122.123),(18.83,121.860),(19.077,122.202),(9.203,124.673),(20.469,122.010),(13.658,123.38),(6.013,121.057),(10.412,123.132),(7.382,126.047),(7.647,124.32),(6.37,125.07),(13.257,123.685),(6.113,124.892),(7.877,125.068),(15.13,120.35),(7.70,124.50),(14.12,121.30),(19.534,121.917),(14.002,120.993)])  # active volcanoes (PHIVOLCS list via Wikipedia)
-labels=[("Manila",120.98,14.60,'r'),("Cebu",123.89,10.32,'l'),("Davao",125.61,7.07,'l'),("Baguio",120.59,16.41,'r'),("Mayon",123.685,13.257,'l'),("Taal",120.993,14.002,'r'),("Pinatubo",120.35,15.13,'r'),("Kanlaon",123.132,10.412,'r')]
+labels=[("Manila",120.98,14.60,'r'),("Cebu",123.89,10.32,'l'),("Davao",125.61,7.07,'l'),("Baguio",120.59,16.41,'r'),("Mayon",123.685,13.257,'l'),("Taal",120.993,14.002,'r'),("Pinatubo",120.35,15.13,'l'),("Kanlaon",123.132,10.412,'r')]
 T0,T1=1976.0,2026.93
 W,H=1080,1350; DPI=100
 X=dw.longitude.values; Y=dw.latitude.values; M=dw.mag.values; FY=dw.fy.values; C=PAL[dcol(dw.depth.values)]
@@ -61,6 +61,18 @@ for i in range(N):
     RUN_S[i]=RUN_S[i-1] if i and CAPS[i]==CAPS[i-1] else i
 for i in range(N-1,-1,-1):
     RUN_E[i]=RUN_E[i+1] if i<N-1 and CAPS[i]==CAPS[i+1] else i
+EVF=[(int(np.searchsorted(TS[:N],e)),float(txt[0].split('M')[-1].split()[0]) if ' M' in txt[0] else 7.5) for e,txt in EVENTS]
+EVF+=[(int(np.searchsorted(TS[:N],r.fy)),float(r.mag)) for _,r in d[(d.mag>=7.6)].iterrows() if r.t.year in (2010,2012)]   # labelled M7.6 quakes without a slowdown
+EVF+=[(int(np.searchsorted(TS[:N],e)),7.3) for e in ERUPT_EXTRA]   # quick shakes for the other eruptions
+def shake(i,dur=10):   # pixel offset of the map: ~0.33 s tremor at each major event, bigger quakes shake harder
+    dx=dy=0.0
+    for f,m in EVF:
+        k=i-f
+        if 0<=k<dur:
+            amp=(6+8*(m-7.0))*(1-k/dur)**1.5
+            r=np.random.default_rng(f*1000+k).normal(size=2)
+            dx+=amp*np.clip(r[0],-1.6,1.6); dy+=amp*0.6*np.clip(r[1],-1.6,1.6)
+    return dx,dy
 def ease(x): x=float(np.clip(x,0,1)); return 1-(1-x)**3
 ICONS={nm:plt.imread(f'icons/{nm}.png') for nm in ['brand-x','brand-linkedin','brand-instagram']}
 _dist=np.minimum.reduce([Y+5,27-Y,132-X,X-111])
@@ -74,7 +86,7 @@ L45=dict(W=1080,H=1350,xlim=(112.46,130.06),ylim=(1.26,23.26),title=(0.958,"Fift
 # clear of the right-hand button column; the map and dots run under the app UI
 LIG=dict(W=1080,H=1920,xlim=(112.55,129.73),ylim=(-4.17,26.41),title=(0.858,"Fifty years of earthquakes\nin the Philippines",30),sub=(0.807,15),
     year=(0.786,68),card=[0.722,0.705,0.691,0.677,0.663],card2=[0.722,0.705,0.684,0.670,0.656],cardfs=(16,14),scrims=[(0.0,0.33,True),(0.80,0.20,False)],chart=[0.64,0.752,0.31,0.062],ckx=0.64,
-    ck=[0,0.709,0.694,0.695,0.678],leg=(0.568,0.0145,0.012,0.9),legx=0.05,foot=(0.396,0.390),handle=False,
+    ck=[0,0.709,0.694,0.695,0.678],leg=(0.568,0.0145,0.012,0.9),legx=0.05,foot=(0.215,0.209),handle=False,
     big={2012:("Off Samar\nM7.6 (2012)",-0.45,'right',0.0),2023:("Hinatuan\nM7.6 (2023)",-0.5,'right',0.0),2026:("Off Mindanao\nM7.8 (2026)",0.5,'left',0.35)})
 import json as _json
 FJ=_json.load(open('faults.json')); FAULTS='both'; TSU=True; SLAB=True
@@ -94,6 +106,7 @@ SL=[(z,c) for z,c in SL if z%100==0 or z==60]
 SLMAX={}
 for z,c in SL: SLMAX[z]=max(SLMAX.get(z,0),len(c))
 RU=np.array([[x['longitude'],x['latitude'],x['year']+((x.get('month') or 6)-0.5)/12] for x in _ru])
+ERUPT={'Pinatubo':[1991.45],'Mayon':[1993.09,2018.04,2023.44],'Taal':[2020.03],'Kanlaon':[2024.43]}   # labelled eruptions (same dates as the chart markers)
 def _cl(c):
     c=np.array(c,float); o=(c[:,1]<4)|(c[:,1]>21.2)|(c[:,0]<117.6)|(c[:,0]>128.3); c[o]=np.nan; return c
 def frame(t,path,final=False,fi=None,L=None):
@@ -103,12 +116,14 @@ def frame(t,path,final=False,fi=None,L=None):
     fig=plt.figure(figsize=(L['W']/DPI,L['H']/DPI),dpi=DPI,facecolor=BGH)
     ax=fig.add_axes([0.0,0.0,1.0,1.0]); ax.set_facecolor(BGH)
     ax.imshow(base,extent=[glon[0],glon[-1],glat[-1],glat[0]],interpolation='nearest',aspect='equal')
-    ax.set_xlim(*L['xlim']); ax.set_ylim(*L['ylim'])
+    _dx,_dy=shake(fr)
+    _sx=(L['xlim'][1]-L['xlim'][0])/L['W']; _sy=(L['ylim'][1]-L['ylim'][0])/L['H']
+    ax.set_xlim(L['xlim'][0]-_dx*_sx,L['xlim'][1]-_dx*_sx); ax.set_ylim(L['ylim'][0]+_dy*_sy,L['ylim'][1]+_dy*_sy)
     if FAULTS:
         if FAULTS=='both':
             for c,_ in FJ['gem']: c=_cl(c); ax.plot(c[:,0],c[:,1],color='#b8bec9',lw=0.7,alpha=0.35,solid_capstyle='round')
         for c,_ in FJ['pb']: c=_cl(c); ax.plot(c[:,0],c[:,1],color='#c9ccd2',lw=1.3,alpha=0.45,ls=(0,(4,2.5)))
-        for nm,x_,y_,r_ in [("Manila Trench",118.45,15.6,82),("Philippine Trench",127.35,8.2,-75)]+([("Philippine Fault",125.05,11.95,-58)] if FAULTS=='both' else []):
+        for nm,x_,y_,r_ in [("Manila Trench",118.45,15.6,82),("Philippine Trench",127.35,8.2,-75)]+([("Philippine Fault",125.45,11.35,-58)] if FAULTS=='both' else []):
             ax.text(x_,y_,nm,color=MUTED,fontsize=12,style='italic',rotation=r_,ha='center',va='center',alpha=0.9)
     m=FY<=t; age=t-FY[m]
     flash=np.clip(1-(fi-FE[m])/12,0,1)
@@ -127,10 +142,11 @@ def frame(t,path,final=False,fi=None,L=None):
         rm=RU[:,2]<=t
         ex=np.clip(np.maximum.reduce([4.5-RU[rm,1],RU[rm,1]-21.3,116.5-RU[rm,0],RU[rm,0]-127.5,np.zeros(rm.sum())])/2.5,0,1)
         ax.scatter(RU[rm,0],RU[rm,1],s=13,marker='D',facecolors='none',edgecolors=np.c_[np.tile([0.55,0.8,0.92],(rm.sum(),1)),0.45*(1-0.8*ex)],linewidths=0.7,zorder=5)
-    rp=RIP&(fi-FE>=0)&(fi-FE<30)       # ripples: ring grows and fades over 1 s
-    if rp.any():
-        p=(fi-FE[rp])/30; rr=(1-(1-p)**2)*14*1.7**(M[rp]-6)
-        ax.scatter(X[rp],Y[rp],s=(2*rr)**2,facecolors='none',edgecolors=np.c_[C[rp],(1-p)**1.5*0.85*EF[rp]],linewidths=1.3)
+    for lag,dur_,base_,lw_,big_ in ((0,30,17,1.5,False),(0,50,30,2.4,True),(12,50,30,1.6,True)):   # ripples; M7+ send two big rings over 1.7 s
+        rp=RIP&(fr-FE-lag>=0)&(fr-FE-lag<dur_)&((M>=7) if big_ else (M<7))
+        if rp.any():
+            p=(fr-FE[rp]-lag)/dur_; rr=(1-(1-p)**2)*base_*1.75**(M[rp]-6)
+            ax.scatter(X[rp],Y[rp],s=(2*rr)**2,facecolors='none',edgecolors=np.c_[C[rp]*0.6+0.4,(1-p)**1.3*0.95*EF[rp]],linewidths=lw_)
     for _,r in big.iterrows():
         if r.fy<=t:
             ag=t-r.fy; al=1.0 if ag<1.5 else 0.55
@@ -143,7 +159,20 @@ def frame(t,path,final=False,fi=None,L=None):
     ax.plot(VOLC[:,1],VOLC[:,0],'^',ms=7.5,mfc='#c9ccd2',mec=BGH,mew=0.8,zorder=5,ls='none')
     for n,x,y,sd in labels:
         if n not in ('Mayon','Taal','Pinatubo','Kanlaon'): ax.plot(x,y,'o',ms=3,color=BGH,mec=MUTED,mew=1,zorder=5)
-        ax.text(x+(-0.25 if sd=='r' else 0.25),y,n,color=MUTED,fontsize=12.5,ha='right' if sd=='r' else 'left',va='center',zorder=6)
+        ev=[e for e in ERUPT.get(n,[]) if e<=t]
+        if ev:   # erupted: ring + label like the big quakes, bright for 1.5 years then dimmer
+            al=1.0 if t-ev[-1]<1.5 else 0.55
+            ax.scatter([x],[y+0.03],s=230,marker='^',facecolors='none',edgecolors=(1,1,1,al),linewidths=1.3,zorder=6)
+            for e in ev:   # eruption ripple: orange ring grows and fades over 1.7 s
+                k=fr-int(np.searchsorted(TS[:N],e))
+                if 0<=k<50:
+                    p=k/50; rr=(1-(1-p)**2)*55
+                    ax.scatter([x],[y],s=(2*rr)**2,facecolors='none',edgecolors=[(1,0.54,0.24,(1-p)**1.3*0.95)],linewidths=2.2,zorder=6)
+            lab=n+"\n"+", ".join(str(int(e)) for e in ev)
+            ax.text(x+(-0.32 if sd=='r' else 0.32),y,lab,color=(0.93,0.91,0.87,al),fontsize=13,ha='right' if sd=='r' else 'left',va='center',zorder=7,
+                bbox=dict(boxstyle='round,pad=0.2',fc=BGH,ec='none',alpha=0.6*al))
+        else:
+            ax.text(x+(-0.25 if sd=='r' else 0.25),y,n,color=MUTED,fontsize=12.5,ha='right' if sd=='r' else 'left',va='center',zorder=6)
     ax.axis('off')
     fig.text(0.05,L['title'][0],L['title'][1],color=FG,fontsize=L['title'][2],weight='bold',va='top',linespacing=1.05)
     fig.text(0.05,L['sub'][0],"Every earthquake since 1976*",color=MUTED,fontsize=L['sub'][1],va='top')
@@ -209,9 +238,11 @@ def frame(t,path,final=False,fi=None,L=None):
     fig.text(L['chart'][0],L['chart'][1]+L['chart'][3]*0.88,"Earthquakes per year",color=MUTED,fontsize=13,va='bottom')
     # key for the chart markers
     fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
-    fig.text(kx+0.016,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=11,mfc='none',mec=MUTED,mew=1.1,ls='none',transform=fig.transFigure,figure=fig))   # same ring as on the map
+    fig.text(kx+0.024,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
     fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]],marker='^',ms=6.5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
-    fig.text(kx+0.016,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]+0.0012],marker='^',ms=14,mfc='none',mec=MUTED,mew=1.1,ls='none',transform=fig.transFigure,figure=fig))   # same outline as on the map
+    fig.text(kx+0.024,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
     _hh=max([ep[y] for y in yrs if y<=yr]+[1])*1.06
     bx.plot([min(t,T1)]*2,[0,_hh],color=FG,lw=1.6,solid_capstyle='butt')
     # legend (stacked in the empty lower-left of the map)

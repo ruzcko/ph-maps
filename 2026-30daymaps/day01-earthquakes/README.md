@@ -41,6 +41,9 @@ ffmpeg -framerate 30 -i frames_ig/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p
 
 - Dots cover 5°S–27°N, 111–132°E and fade out past Philippine territory. The counts, the bar chart and the M6+ ripples use only the box 3.5–22°N, 115.6–128.5°E.
 - Time runs at a steady pace and slows down around six major events, which get a caption card.
+- M6+ quakes send out a ring that grows and fades over a second. M7+ quakes send two larger rings over about 1.7 seconds.
+- The map shakes for about a third of a second at each major event and at the M7.6 quakes of 2010 and 2012, and more lightly at the other eruptions. Bigger quakes shake it harder. The text, chart and legend stay still.
+- When Pinatubo, Mayon, Taal or Kanlaon erupts, its label gains a triangle, an orange ring and the eruption years (for example "Mayon 1993, 2018, 2023"). The label stays bright for a year and a half, then dims.
 - The last 3.5 seconds hold a summary.
 - Magnitude types are mixed across the decades (mb, Ms, Mw), so treat comparisons between early and recent quakes as close, not exact.
 
