@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+shapely>=2
+pyarrow
+fsspec
+aiohttp

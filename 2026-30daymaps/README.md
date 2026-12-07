@@ -5,3 +5,4 @@ Philippine maps for the [#30DayMapChallenge](https://30daymapchallenge.com), usi
 | Day | Theme | Map |
 | --- | --- | --- |
 | 1 | Points | [Fifty years of earthquakes](day01-earthquakes) |
+| 2 | Lines | [Are the 9 major cities walkable?](day02-streets) |
