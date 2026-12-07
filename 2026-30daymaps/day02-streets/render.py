@@ -26,6 +26,7 @@ BG, FG, MUTED, FOOT, TILE, WATER = '#0a0c11', '#ece8df', '#8d929b', '#6a6f78', '
 PINK, AMB, TEAL, GREY = '#ff4f8b', '#ffb547', '#3fe0cf', '#6b707a'
 UNREACHED = matplotlib.colors.to_rgba('#262a32', 0.6)
 KEY = [('Main road', PINK), ('Secondary', AMB), ('Tertiary', TEAL), ('Local street', GREY)]
+DASH = (0, (3, 3))  # expressways: shown, but not walkable
 NOTE = '*3 cities each from Luzon, Visayas and Mindanao'
 CREDIT = 'Data: Overture Maps Foundation, © OpenStreetMap contributors'
 ICONS = {n: plt.imread(os.path.join(HERE, 'icons', f'brand-{n}.png')) for n in ('x', 'linkedin', 'instagram')}
@@ -70,6 +71,14 @@ def streets(city, hh):
                        np.array([matplotlib.colors.to_rgba(st[i][2], st[i][1]) for i in o]))
     return CACHE[city]
 
+XWAY = {}
+def expressways(city):
+    if city not in XWAY:
+        la, lo = CENTRES[city]
+        gs = [to_km(g, la, lo) for c, g in ROADS[city] if c == 'motorway']
+        XWAY[city] = [np.asarray(p.coords) for g in gs for p in getattr(g, 'geoms', [g])]
+    return XWAY[city]
+
 def footer(fig, x, y, H):
     fig.text(x, y + 22 / H, NOTE, color=FOOT, fontsize=11, va='baseline')
     fig.text(x, y, CREDIT, color=FOOT, fontsize=11, va='baseline')
@@ -94,9 +103,12 @@ def frame(fmt, mins, fn, fin=0.0):
     fig.text(cx + 0.012, Y(b), 'from city center', color=MUTED, fontsize=11, va='baseline')
     x0 = 1 - M / 1080 - 0.135
     for i, (lab, col) in enumerate(KEY):
-        y = Y(t0 + 10 + i * 24)
+        y = Y(t0 + 8 + i * 20)
         fig.add_artist(plt.Line2D([x0, x0 + 0.026], [y, y], color=col, lw=3))
         fig.text(x0 + 0.034, y, lab, color=MUTED, fontsize=12, va='center')
+    y = Y(t0 + 8 + len(KEY) * 20)
+    fig.add_artist(plt.Line2D([x0, x0 + 0.026], [y, y], color=PINK, lw=2, ls=DASH, alpha=0.7))
+    fig.text(x0 + 0.034, y, 'Expressway', color=MUTED, fontsize=12, va='center')
     dk = mins / 60 * SPEED; hh = HALF_W * th / tw
     for n, city in enumerate(CITIES):
         r, q = divmod(n, 3); x = M + q * (tw + gut); y = g0 + r * (th + rowgap)
@@ -111,6 +123,8 @@ def frame(fmt, mins, fn, fin=0.0):
         col = col.copy(); col[D > dk] = UNREACHED
         edge = (D <= dk) & (D > dk - 0.12); col[edge] = (1, 1, 1, 1)  # white walking front
         ax.add_collection(LineCollection(P, linewidths=np.where(edge, w * 1.8, w), colors=col, capstyle='round'))
+        ax.add_collection(LineCollection(expressways(city), linewidths=0.75, colors=[PINK], alpha=0.7,
+                                         linestyles=[DASH], zorder=5))
         ax.plot([0], [0], 'o', color=FG, ms=3, zorder=9)
         ax.set_xlim(-HALF_W, HALF_W); ax.set_ylim(-hh, hh); ax.set_facecolor(TILE)
         ax.set_xticks([]); ax.set_yticks([]); [s.set_visible(False) for s in ax.spines.values()]

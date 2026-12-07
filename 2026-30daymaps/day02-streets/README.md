@@ -34,7 +34,7 @@ Add `--fps 15` for a quick preview.
 
 - The cities are three each from Luzon, Visayas and Mindanao, one island group per column.
 - Roads within 0.07° of each centre come from Overture's transportation segments. Each tile shows ±5.2 km around the centre.
-- Street ends within 5 m are joined into one walking network. Expressways (`motorway`) are left out because pedestrians can't use them; footpaths and steps are left out because their coverage varies a lot between cities.
+- Street ends within 5 m are joined into one walking network. Expressways (`motorway`) are drawn as dashed lines but left out of the walk, because pedestrians can't use them; footpaths and steps are left out because their coverage varies a lot between cities.
 - Walking starts at the street node nearest the centre, in the largest connected part of the network, and uses shortest paths (Dijkstra).
 - "Street in reach" adds up every ~30 m piece of street whose midpoint is within 5 km of walking. It measures how dense and connected the grid is, not how pleasant it is to walk.
 - Colours follow road class: pink main roads (motorway, trunk, primary), amber secondary, teal tertiary, grey local streets.
