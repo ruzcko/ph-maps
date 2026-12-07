@@ -93,10 +93,10 @@ def frame(fmt, mins, fn, fin=0.0):
     H = 1350 if fmt == 'x' else 1920; Y = lambda y: 1 - y / H
     fig = plt.figure(figsize=(10.8, H / 100), dpi=100, facecolor=BG)
     M, gut, th, rowgap = 48, 22, 318, 72; tw = (1080 - 2 * M - 2 * gut) / 3
-    t0, g0 = (44, 186) if fmt == 'x' else (280, 470)
-    fig.text(M / 1080, Y(t0 - 10), 'Philippines', color=FG, fontsize=32, weight='bold', va='top')
-    fig.text(M / 1080, Y(t0 + 44), 'Which city* has the densest road network?', color=MUTED, fontsize=15, va='top')
-    cx, b = 0.55, t0 + 61
+    t0, g0 = (44, 186) if fmt == 'x' else (292, 470)
+    fig.text(M / 1080, Y(t0 - 14), 'Philippines', color=FG, fontsize=46, weight='bold', va='top')
+    fig.text(M / 1080, Y(t0 + 66), 'Which city* has the densest road network?', color=MUTED, fontsize=15, va='top')
+    cx, b = 0.55, t0 + 80
     fig.text(cx, Y(b), f'{int(mins)}', color=FG, fontsize=40, weight='bold', va='baseline', ha='right',
              fontfamily='DejaVu Sans Mono')
     fig.text(cx + 0.012, Y(b - 20), 'min walk', color=FG, fontsize=15, weight='bold', va='baseline')
