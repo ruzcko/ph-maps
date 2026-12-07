@@ -26,6 +26,7 @@ BG, FG, MUTED, FOOT, TILE, WATER = '#0a0c11', '#ece8df', '#8d929b', '#6a6f78', '
 PINK, AMB, TEAL, GREY = '#ff4f8b', '#ffb547', '#3fe0cf', '#6b707a'
 UNREACHED = matplotlib.colors.to_rgba('#262a32', 0.6)
 KEY = [('Main road', PINK), ('Secondary', AMB), ('Tertiary', TEAL), ('Local street', GREY)]
+NOTE = '*3 cities each from Luzon, Visayas and Mindanao'
 CREDIT = 'Data: Overture Maps Foundation, © OpenStreetMap contributors'
 ICONS = {n: plt.imread(os.path.join(HERE, 'icons', f'brand-{n}.png')) for n in ('x', 'linkedin', 'instagram')}
 SPEED = 5.0      # km/h
@@ -70,6 +71,7 @@ def streets(city, hh):
     return CACHE[city]
 
 def footer(fig, x, y, H):
+    fig.text(x, y + 22 / H, NOTE, color=FOOT, fontsize=11, va='baseline')
     fig.text(x, y, CREDIT, color=FOOT, fontsize=11, va='baseline')
     xr = 1 - x
     fig.text(xr, y, '@ruzcko', color=FG, fontsize=13, ha='right', va='baseline', weight='bold')
@@ -84,7 +86,7 @@ def frame(fmt, mins, fn, fin=0.0):
     M, gut, th, rowgap = 48, 22, 318, 72; tw = (1080 - 2 * M - 2 * gut) / 3
     t0, g0 = (44, 186) if fmt == 'x' else (280, 470)
     fig.text(M / 1080, Y(t0 - 10), 'Philippines', color=FG, fontsize=32, weight='bold', va='top')
-    fig.text(M / 1080, Y(t0 + 44), 'Which city has the densest road network?', color=MUTED, fontsize=15, va='top')
+    fig.text(M / 1080, Y(t0 + 44), 'Which city* has the densest road network?', color=MUTED, fontsize=15, va='top')
     cx, b = 0.55, t0 + 61
     fig.text(cx, Y(b), f'{int(mins)}', color=FG, fontsize=40, weight='bold', va='baseline', ha='right',
              fontfamily='DejaVu Sans Mono')
