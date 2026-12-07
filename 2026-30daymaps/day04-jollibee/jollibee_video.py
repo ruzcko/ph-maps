@@ -41,6 +41,7 @@ def region(x, y):
 GROUP_OF = {6: 'Visayas', 7: 'Visayas', 8: 'Visayas', 18: 'Visayas', 9: 'Mindanao', 10: 'Mindanao', 11: 'Mindanao',
             12: 'Mindanao', 16: 'Mindanao', 19: 'Mindanao'}
 S['group'] = [GROUP_OF.get(region(x, y), 'Luzon') for x, y in zip(S.lon, S.lat)]
+WORDMARK = plt.imread('data/wordmark.png') if os.path.exists('data/wordmark.png') else None  # optional, not in the repo
 ICONS = {n: plt.imread(f'icons/{n}.png') for n in ['brand-x', 'brand-linkedin', 'brand-instagram']}
 
 def short(t):
@@ -93,6 +94,9 @@ def frame(t, L, path, scale=1.0):
         rgba[~IN_NCR, 3] *= 1 - 0.6 * end
         rgba[IN_NCR, :3] += (hi_rgb - rgba[IN_NCR, :3]) * end
 
+    if WORDMARK is not None:  # wordmark above the title, 60 px tall
+        h = 60 / H; w = h * H / W * WORDMARK.shape[1] / WORDMARK.shape[0]
+        wx = fig.add_axes([0.05, L['title'][0] + 0.012, w, h]); wx.axis('off'); wx.imshow(WORDMARK)
     tx(0.05, L['title'][0], TITLE, color=FG, fontsize=L['title'][1], weight='bold', va='top', linespacing=1.05)
     tx(0.05, L['sub'], SUB, color=MUTED, fontsize=14 if not L['wrap'] else 13, va='top')
 

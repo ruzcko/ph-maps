@@ -4,3 +4,4 @@ data/ph_places.parquet
 frames_*/
 still-*.png
 *.mp4
+data/wordmark.png
