@@ -236,9 +236,12 @@ def frame(t,path,final=False,fi=None,L=None):
     kx=L.get("ckx",0.05)+0.03
     fig.text(L['chart'][0],L['chart'][1]+L['chart'][3]*0.88,"Earthquakes per year",color=MUTED,fontsize=13,va='bottom')
     # key for the chart markers
-    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    def _key(y,mk,ms_o,ms_i,dy=0):   # hollow grey outline like the map markers, orange fill like the chart markers
+        fig.lines.append(plt.Line2D([kx-0.002],[y],marker=mk,ms=ms_o,mfc='none',mec=MUTED,mew=1.4,ls='none',transform=fig.transFigure,figure=fig))
+        fig.lines.append(plt.Line2D([kx-0.002],[y+dy],marker=mk,ms=ms_i,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    _key(L['ck'][1],'o',11,5.5)
     fig.text(kx+0.016,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
-    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]],marker='^',ms=6.5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    _key(L['ck'][2],'^',13,6.5,-0.0015)
     fig.text(kx+0.016,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
     _hh=max([ep[y] for y in yrs if y<=yr]+[1])*1.06
     bx.plot([min(t,T1)]*2,[0,_hh],color=FG,lw=1.6,solid_capstyle='butt')
