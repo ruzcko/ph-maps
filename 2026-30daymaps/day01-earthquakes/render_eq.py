@@ -148,27 +148,27 @@ def frame(t,path,final=False,fi=None,L=None):
             ax.scatter(X[rp],Y[rp],s=(2*rr)**2,facecolors='none',edgecolors=np.c_[C[rp]*0.6+0.4,(1-p)**1.3*0.95*EF[rp]],linewidths=lw_)
     for _,r in big.iterrows():
         if r.fy<=t:
-            al=1.0 if t-r.fy<1.5 else 0.55; mk='white' if al==1 else FOOT; tc=FG if al==1 else MUTED   # bright for 1.5 years, then dim grey
-            ax.scatter([r.longitude],[r.latitude],s=(2.2*1.75**(r.mag-4.5))**2*1.25,facecolors='none',edgecolors=mk,linewidths=1.2)
+            ag=t-r.fy; al=1.0 if ag<1.5 else 0.55
+            ax.scatter([r.longitude],[r.latitude],s=(2.2*1.75**(r.mag-4.5))**2*1.25,facecolors='none',edgecolors=(1,1,1,al),linewidths=1.2)
             spec=L.get('big',{}).get(r.t.year,BIG.get(r.t.year))
             if spec:
                 lab,dx,ha,dy=spec
-                ax.text(r.longitude+dx,r.latitude+dy,lab,color=tc,fontsize=13,va='center',ha=ha,
+                ax.text(r.longitude+dx,r.latitude+dy,lab,color=(0.93,0.91,0.87,al),fontsize=13,va='center',ha=ha,
                     bbox=dict(boxstyle='round,pad=0.2',fc=BGH,ec='none',alpha=0.6*al))
     ax.plot(VOLC[:,1],VOLC[:,0],'^',ms=7.5,mfc='#c9ccd2',mec=BGH,mew=0.8,zorder=5,ls='none')
     for n,x,y,sd in labels:
         if n not in ('Mayon','Taal','Pinatubo','Kanlaon'): ax.plot(x,y,'o',ms=3,color=BGH,mec=MUTED,mew=1,zorder=5)
         ev=[e for e in ERUPT.get(n,[]) if e<=t]
         if ev:   # erupted: ring + label like the big quakes, bright for 1.5 years then dimmer
-            al=1.0 if t-ev[-1]<1.5 else 0.55; mk='white' if al==1 else FOOT; tc=FG if al==1 else MUTED
-            ax.scatter([x],[y+0.03],s=230,marker='^',facecolors='none',edgecolors=mk,linewidths=1.3,zorder=6)
+            al=1.0 if t-ev[-1]<1.5 else 0.55
+            ax.scatter([x],[y+0.03],s=230,marker='^',facecolors='none',edgecolors=(1,1,1,al),linewidths=1.3,zorder=6)
             for e in ev:   # eruption ripple: orange ring grows and fades over 1.7 s
                 k=fr-int(np.searchsorted(TS[:N],e))
                 if 0<=k<50:
                     p=k/50; rr=(1-(1-p)**2)*55
                     ax.scatter([x],[y],s=(2*rr)**2,facecolors='none',edgecolors=[(1,0.54,0.24,(1-p)**1.3*0.95)],linewidths=2.2,zorder=6)
             lab=n+"\n"+", ".join(str(int(e)) for e in ev)
-            ax.text(x+(-0.32 if sd=='r' else 0.32),y,lab,color=tc,fontsize=13,ha='right' if sd=='r' else 'left',va='center',zorder=7,
+            ax.text(x+(-0.32 if sd=='r' else 0.32),y,lab,color=(0.93,0.91,0.87,al),fontsize=13,ha='right' if sd=='r' else 'left',va='center',zorder=7,
                 bbox=dict(boxstyle='round,pad=0.2',fc=BGH,ec='none',alpha=0.6*al))
         else:
             ax.text(x+(-0.25 if sd=='r' else 0.25),y,n,color=MUTED,fontsize=12.5,ha='right' if sd=='r' else 'left',va='center',zorder=6)
