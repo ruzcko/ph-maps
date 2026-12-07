@@ -63,6 +63,7 @@ for i in range(N-1,-1,-1):
     RUN_E[i]=RUN_E[i+1] if i<N-1 and CAPS[i]==CAPS[i+1] else i
 EVF=[(int(np.searchsorted(TS[:N],e)),float(txt[0].split('M')[-1].split()[0]) if ' M' in txt[0] else 7.5) for e,txt in EVENTS]
 EVF+=[(int(np.searchsorted(TS[:N],r.fy)),float(r.mag)) for _,r in d[(d.mag>=7.6)].iterrows() if r.t.year in (2010,2012)]   # labelled M7.6 quakes without a slowdown
+EVF+=[(int(np.searchsorted(TS[:N],e)),7.3) for e in ERUPT_EXTRA]   # quick shakes for the other eruptions
 def shake(i,dur=10):   # pixel offset of the map: ~0.33 s tremor at each major event, bigger quakes shake harder
     dx=dy=0.0
     for f,m in EVF:
@@ -236,13 +237,12 @@ def frame(t,path,final=False,fi=None,L=None):
     kx=L.get("ckx",0.05)+0.03
     fig.text(L['chart'][0],L['chart'][1]+L['chart'][3]*0.88,"Earthquakes per year",color=MUTED,fontsize=13,va='bottom')
     # key for the chart markers
-    def _key(y,mk,ms_o,ms_i,dy=0):   # hollow grey outline like the map markers, orange fill like the chart markers
-        fig.lines.append(plt.Line2D([kx-0.002],[y],marker=mk,ms=ms_o,mfc='none',mec=MUTED,mew=1.4,ls='none',transform=fig.transFigure,figure=fig))
-        fig.lines.append(plt.Line2D([kx-0.002],[y+dy],marker=mk,ms=ms_i,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
-    _key(L['ck'][1],'o',11,5.5)
-    fig.text(kx+0.016,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
-    _key(L['ck'][2],'^',13,6.5,-0.0015)
-    fig.text(kx+0.016,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=11,mfc='none',mec=MUTED,mew=1.1,ls='none',transform=fig.transFigure,figure=fig))   # same ring as on the map
+    fig.text(kx+0.024,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]],marker='^',ms=6.5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]+0.0012],marker='^',ms=14,mfc='none',mec=MUTED,mew=1.1,ls='none',transform=fig.transFigure,figure=fig))   # same outline as on the map
+    fig.text(kx+0.024,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
     _hh=max([ep[y] for y in yrs if y<=yr]+[1])*1.06
     bx.plot([min(t,T1)]*2,[0,_hh],color=FG,lw=1.6,solid_capstyle='butt')
     # legend (stacked in the empty lower-left of the map)
