@@ -1,0 +1,5 @@
+data/geojson/
+data/fonts/
+frames_*/
+still-*.png
+*.mp4

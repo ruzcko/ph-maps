@@ -5,3 +5,4 @@ Philippine maps for the [#30DayMapChallenge](https://30daymapchallenge.com), usi
 | Day | Theme | Map |
 | --- | --- | --- |
 | 1 | Points | [Fifty years of earthquakes](day01-earthquakes) |
+| 3 | Polygons | [Where the most common surnames are most common](day03-surnames) |
