@@ -1,4 +1,4 @@
-# Day 2 · Lines: Are the 9 major Philippine cities walkable?
+# Day 2 · Lines: Which Philippine city has the densest road network?
 
 A 3×3 grid of street maps of nine Philippine cities. Starting at each city centre, streets light up as a walker at 5 km/h reaches them, from 0 to 60 minutes. At the end each city shows how many kilometres of street lie within a one-hour walk.
 

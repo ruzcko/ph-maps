@@ -84,7 +84,7 @@ def frame(fmt, mins, fn, fin=0.0):
     M, gut, th, rowgap = 48, 22, 318, 72; tw = (1080 - 2 * M - 2 * gut) / 3
     t0, g0 = (44, 186) if fmt == 'x' else (280, 470)
     fig.text(M / 1080, Y(t0 - 10), 'Philippines', color=FG, fontsize=32, weight='bold', va='top')
-    fig.text(M / 1080, Y(t0 + 44), 'Are the 9 major cities walkable?', color=MUTED, fontsize=15, va='top')
+    fig.text(M / 1080, Y(t0 + 44), 'Which city has the densest road network?', color=MUTED, fontsize=15, va='top')
     cx, b = 0.55, t0 + 61
     fig.text(cx, Y(b), f'{int(mins)}', color=FG, fontsize=40, weight='bold', va='baseline', ha='right',
              fontfamily='DejaVu Sans Mono')
