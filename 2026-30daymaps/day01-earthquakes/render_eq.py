@@ -227,7 +227,7 @@ def frame(t,path,final=False,fi=None,L=None):
         if xs and x_<xs[-1]+0.95: x_=xs[-1]+0.95
         xs.append(x_)
     for (e,mk),x_ in zip(MK,xs):
-        if e<=t: bx.plot(x_,-ep.max()*0.115,mk,transform=(matplotlib.transforms.offset_copy(bx.transData,fig=fig,y=0.6,units='points') if mk=='^' else bx.transData),ms=(4.0 if mk=='^' else 3.3),color='#ff8a3d',alpha=0.6,mec='none',clip_on=False)
+        if e<=t: bx.plot(x_,-ep.max()*0.115,mk,transform=(matplotlib.transforms.offset_copy(bx.transData,fig=fig,y=0.6,units='points') if mk=='^' else bx.transData),ms=(4.0 if mk=='^' else 3.3),color=MUTED,mec='none',clip_on=False)
     for xt in (1976,2001,2026): bx.plot([xt,xt],[0,-ep.max()*0.06],color=MUTED,lw=1.0,alpha=0.7,clip_on=False,solid_capstyle='butt')
     bx.set_xlim(1974.5,2027.5); bx.set_ylim(0,ep.max()*1.08)
     for sp in bx.spines.values(): sp.set_visible(False)
@@ -236,9 +236,9 @@ def frame(t,path,final=False,fi=None,L=None):
     kx=L.get("ckx",0.05)+0.03
     fig.text(L['chart'][0],L['chart'][1]+L['chart'][3]*0.88,"Earthquakes per year",color=MUTED,fontsize=13,va='bottom')
     # key for the chart markers
-    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][1]],marker='o',ms=5,color=MUTED,mec='none',ls='none',transform=fig.transFigure,figure=fig))
     fig.text(kx+0.016,L['ck'][1],"Major earthquake",color=MUTED,fontsize=13,va='center')
-    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]],marker='^',ms=6.5,color='#ff8a3d',alpha=0.6,mec='none',ls='none',transform=fig.transFigure,figure=fig))
+    fig.lines.append(plt.Line2D([kx+0.006],[L['ck'][2]],marker='^',ms=6.5,color=MUTED,mec='none',ls='none',transform=fig.transFigure,figure=fig))
     fig.text(kx+0.016,L['ck'][2],"Volcanic eruption",color=MUTED,fontsize=13,va='center')
     _hh=max([ep[y] for y in yrs if y<=yr]+[1])*1.06
     bx.plot([min(t,T1)]*2,[0,_hh],color=FG,lw=1.6,solid_capstyle='butt')
