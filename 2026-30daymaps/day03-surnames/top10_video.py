@@ -37,7 +37,10 @@ def colours(rec):
     vals = {PIX[p]: v for p, v in rec['per_million'].items()}; mx = max(vals.values())
     per = np.array([CM((vals[i] / mx) ** 0.7) if i in vals else to_rgba(NODATA) for i in range(len(P))])
     return per[PI]
-COL = [colours(n) for n in NAMES]; GREY = np.array([to_rgba(NODATA)] * len(PI))
+# Closing map: the ten names together, as a share of all surnames in each province.
+TOTAL = {p: sum(n['per_million'].get(p, 0) for n in NAMES) for p in P}
+TOTAL = dict(name='Top 10', per_million=TOTAL, home=max(TOTAL, key=TOTAL.get), low=min(TOTAL, key=TOTAL.get))
+COL = [colours(n) for n in NAMES] + [colours(TOTAL)]; GREY = np.array([to_rgba(NODATA)] * len(PI))
 ICONS = {n: plt.imread(f'icons/{n}.png') for n in ['brand-x', 'brand-linkedin', 'brand-instagram']}
 
 TITLE = "4 of the 5 most common\nsurnames peak in Bulacan"
@@ -52,8 +55,10 @@ LIG = dict(size=(1080, 1920), title=(0.855, 30), sub=0.79, chart=(0.63, 0.735, 0
            foot=0.185, cred=0.165, handle=0.145, fnw=True)
 
 # Timing (s): intro, one name every STEP, fade between names, then the closing grid.
+ENDING = 'total'  # 'total': end on the ten names together; 'grid': end on ten small maps
 FPS = 30; INTRO = 1.0; STEP = 2.4; FADE = 0.5; GRID_IN = 1.0; HOLD = 3.0
-T_GRID = INTRO + 10 * STEP; T_END = T_GRID + GRID_IN + HOLD
+T_GRID = INTRO + 10 * STEP
+T_END = T_GRID + (4.5 if ENDING == 'total' else GRID_IN + HOLD)
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 
 def frame(t, L, path, scale=1.0):
@@ -63,8 +68,8 @@ def frame(t, L, path, scale=1.0):
     fig.text(0.05, L['title'][0], TITLE, color=FG, fontsize=L['title'][1], weight='bold', va='top', linespacing=1.05)
     fig.text(0.05, L['sub'], "Philippines · Where the 10 most common surnames are most common*" if L is LX else "Philippines · Where the 10 most common\nsurnames are most common*", color=MUTED,
              fontsize=14 if L is LX else 13, va='top', wrap=True)
-    g = ease((t - T_GRID) / GRID_IN)  # 0 = single map, 1 = grid
-    k = int(np.clip((t - INTRO) // STEP, 0, 9)); tk = t - INTRO - k * STEP  # current name and time into it
+    g = ease((t - T_GRID) / GRID_IN) if ENDING == 'grid' else 0  # 0 = single map, 1 = grid
+    k = int(np.clip((t - INTRO) // STEP, 0, 10 if ENDING == 'total' else 9)); tk = t - INTRO - k * STEP  # current name and time into it
     if g < 1:
         a = 1 - g
         if t < INTRO: cols, cur = GREY + (COL[0] - GREY) * ease((t - INTRO + FADE) / FADE), None
@@ -74,7 +79,7 @@ def frame(t, L, path, scale=1.0):
         cols = cols.copy(); cols[:, 3] *= a
         ax.add_collection(PolyCollection([p for _, p in POLYS], facecolor=cols, edgecolor=BG, linewidth=0.3))
         if cur is not None:
-            home = NAMES[cur]['home']
+            home = (NAMES + [TOTAL])[cur]['home']
             ha = a * ease((tk - FADE * (k > 0)) / 0.4)
             ax.add_collection(PolyCollection(GEO[home], facecolor='none', edgecolor=FG, linewidth=1.6, alpha=ha))
             big = max(GEO[home], key=len); hx, hy = big.mean(0); lx = 118.6 * C  # leader into the sea west of Luzon
@@ -83,8 +88,15 @@ def frame(t, L, path, scale=1.0):
             # Rank, name and share: old one slides up and out, new one in.
             for j, al, dy in ((cur, ease(tk / FADE) if k > 0 else ease((t - INTRO + FADE) / FADE), -0.012), (cur - 1, 1 - ease(tk / FADE), 0.012)):
                 if j < 0 or (j == cur - 1 and k == 0): continue
-                n = NAMES[j]; d = dy * (1 - al) if j == cur else dy * (1 - al) * -1
+                d = dy * (1 - al) if j == cur else dy * (1 - al) * -1
                 al *= a
+                if j == 10:
+                    one_in = round(1e6 / TOTAL['per_million'][TOTAL['home']]); low = round(1e6 / TOTAL['per_million'][TOTAL['low']])
+                    tx(0.05, L['rank'][0], f"1 in {one_in}", al, d, color=FG, fontsize=L['rank'][1] * 0.8, weight='bold', va='bottom')
+                    tx(0.05, L['name'][0] + 0.035, f"surnames in {TOTAL['home']}\nare one of the top 10", al, d, color=MUTED, fontsize=24, va='top', linespacing=1.2)
+                    tx(0.05, L['share'] - 0.04, f"In {TOTAL['low']}: 1 in {low}", al, d, color=MUTED, fontsize=19, va='top')
+                    continue
+                n = NAMES[j]
                 tx(0.05, L['rank'][0], f"{n['rank']}", al, d, color=FG, fontsize=L['rank'][1], weight='bold', va='bottom')
                 tx(0.05, L['name'][0], n['name'], al, d, color=FG, fontsize=L['name'][1], weight='bold', va='bottom')
                 tx(0.05, L['share'], f"1 in {n['one_in']} surnames\nin {n['home']}", al, d, color=MUTED, fontsize=19, va='top', linespacing=1.2)

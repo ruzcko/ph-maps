@@ -1,8 +1,8 @@
 # Day 3 · Polygons: Where the most common surnames are most common
 
-An animated map of the ten most common surnames in the Philippines. Each name shades the provinces by its share of surnames there, and the brightest province is labelled with "1 in N surnames". Four of the top five (Dela Cruz, Reyes, Santos, Cruz) peak in Bulacan. The video ends on a grid of all ten maps.
+An animated map of the ten most common surnames in the Philippines. Each name shades the provinces by its share of surnames there, and the brightest province is labelled with "1 in N surnames". Four of the top five (Dela Cruz, Reyes, Santos, Cruz) peak in Bulacan. It ends on the ten names together: in Bulacan, 1 in 10 surnames is one of them. Set `ENDING = 'grid'` in `top10_video.py` to end on ten small maps instead.
 
-It renders two videos, 30 fps and about 28 seconds long:
+It renders two videos, 30 fps and about 30 seconds long:
 
 - 1080×1350 (4:5)
 - 1080×1920 (9:16), with text kept clear of the Reels and TikTok app overlays
