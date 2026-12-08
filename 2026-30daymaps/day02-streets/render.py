@@ -83,11 +83,7 @@ def footer(fig, x, y, H):
     fig.text(x, y + 22 / H, NOTE, color=FOOT, fontsize=11, va='baseline')
     fig.text(x, y, CREDIT, color=FOOT, fontsize=11, va='baseline')
     xr = 1 - x
-    h = fig.text(xr, y, '@' + os.environ.get('HANDLE', 'ruzcko'), color=FG, fontsize=13, ha='right', va='baseline', weight='bold')
-    right = xr - h.get_window_extent(fig.canvas.get_renderer()).width / 1080 - 14 / 1080  # icons 14 px left of the handle
-    for i, n in enumerate(('instagram', 'x', 'linkedin')):  # reads LinkedIn, X, Instagram
-        ix = fig.add_axes([right - 0.02 - i * 0.028, y - 0.0045 * 1350 / H, 0.02, 0.016 * 1350 / H])
-        ix.axis('off'); ix.imshow(ICONS[n], interpolation='antialiased')
+    fig.text(xr, y, '@' + os.environ.get('HANDLE', 'ruzcko'), color=FG, fontsize=13, ha='right', va='baseline', weight='bold')
 
 def frame(fmt, mins, fn, fin=0.0):
     """fmt 'x' (1080x1350) or 'ig' (1080x1920); fin fades in the km labels (0-1)."""
