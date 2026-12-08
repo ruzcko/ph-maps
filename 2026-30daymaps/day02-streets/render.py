@@ -29,7 +29,6 @@ KEY = [('Main road', PINK), ('Secondary', AMB), ('Tertiary', TEAL), ('Local stre
 DASH = (0, (3, 3))  # expressways: shown, but not walkable
 NOTE = '*3 cities each from Luzon, Visayas and Mindanao    **Not walkable, not counted'
 CREDIT = 'Data: Overture Maps Foundation, © OpenStreetMap contributors'
-ICONS = {n: plt.imread(os.path.join(HERE, 'icons', f'brand-{n}.png')) for n in ('x', 'linkedin', 'instagram')}
 SPEED = 5.0      # km/h
 HALF_W = 5.2     # tile half-width, km
 T_WALK, T_HOLD = 10, 4  # seconds
