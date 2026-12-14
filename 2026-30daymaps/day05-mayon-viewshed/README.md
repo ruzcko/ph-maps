@@ -2,7 +2,7 @@
 
 A beam sweeps around the summit of Mayon Volcano and lights up every patch of land in a straight line of sight from it, on a perfectly clear day. 21 provinces have at least 5 km² in view. The farthest land in view is Kanlaon Volcano on Negros, 321 km away.
 
-It renders a 1080×1920 (9:16) video, 30 fps, 12.8 s, that loops back to its first frame, in a dark and a light version.
+It renders 1080×1920 (9:16) and 1080×1350 (4:5) videos, 30 fps, 12.8 s, that loop back to their first frame, each in a dark and a light version.
 
 ## Run it
 
@@ -18,9 +18,9 @@ Download the GADM 4.1 province boundaries for the Philippines (level 1, GeoJSON)
 ```sh
 python3 viewshed.py          # line-of-sight rays -> data/vis.npz, prints km² per province
 python3 layers.py            # display rasters and province timing -> data/layers.npz, data/layers.json
-python3 render.py lq dark    # 540×960 preview -> out/
-python3 render.py hq light   # full quality -> out/
-python3 render.py cover dark 6.6   # one 1080×1920 frame at 6.6 s
+python3 render.py lq dark 9x16         # half-size preview -> out/
+python3 render.py hq light 4x5         # full quality -> out/
+python3 render.py cover dark 9x16 6.6  # one full-size frame at 6.6 s
 ```
 
 ## How it works
