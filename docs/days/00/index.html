@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base map · 30 Day Map Challenge: the Philippines</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="back" href="../../" aria-label="All days">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
+  </a>
+  <div class="full"><div class="map" id="globe"></div></div>
+  <div class="views" role="group" aria-label="View">
+    <button type="button" data-view="globe">Globe</button>
+    <button type="button" data-view="horizon">Horizon</button>
+    <button type="button" data-view="flat">Flat</button>
+  </div>
+  <script type="module">
+    import { createGlobe, VIEWS } from "../../globe.js";
+
+    const start = location.hash.slice(1);
+    const globe = createGlobe(document.getElementById("globe"), { view: VIEWS.includes(start) ? start : "globe" });
+
+    const buttons = document.querySelectorAll(".views button");
+    const show = (view) => {
+      globe.setView(view);
+      history.replaceState(null, "", `#${view}`);
+      buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === globe.view));
+  </script>
+</body>
+</html>
