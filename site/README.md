@@ -27,4 +27,4 @@ Then open http://localhost:8000. No build step: plain HTML, CSS and JS, with Map
 
 ## Deploy
 
-Cloudflare Pages, connected to this repo: no build command, output directory `site`. Every push to `main` deploys; pull requests get a preview link.
+Cloudflare Workers static assets, set in `wrangler.jsonc` at the repo root. Connected to this repo with build command empty, deploy command `npx wrangler deploy`, and preview (non-production branch) command `npx wrangler versions upload`. Every push to `main` deploys; other branches get a preview link.
