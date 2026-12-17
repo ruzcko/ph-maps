@@ -5,10 +5,10 @@ Thirty live web maps of the Philippines, one for each [#30DayMapChallenge](https
 ## Run locally
 
 ```sh
-cd docs && python3 -m http.server 8000
+cd site && python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. GitHub Pages serves this folder. No build step: plain HTML, CSS and JS, with MapLibre GL JS loaded from unpkg.
+Then open http://localhost:8000. No build step: plain HTML, CSS and JS, with MapLibre GL JS loaded from unpkg.
 
 ## Layout
 
@@ -24,3 +24,7 @@ Then open http://localhost:8000. GitHub Pages serves this folder. No build step:
 1. `cp -r days/00 days/05` and add your layers after `createGlobe(...)` returns the map.
 2. Save a 4:3 screenshot as `days/05/thumb.jpg`.
 3. In `days.js`, mark day 5 `live: true` with a title.
+
+## Deploy
+
+Cloudflare Pages, connected to this repo: no build command, output directory `site`. Every push to `main` deploys; pull requests get a preview link.
