@@ -12,6 +12,11 @@ The base map has three views, switched with a control at the bottom of the scree
 - **Horizon:** the half globe from the gallery hero. Zoom is off here so the framing holds; drag still spins it.
 - **Flat:** a flat Web Mercator map fitted to the Philippines, for maps that need detail or exact areas side by side.
 
+## Motion
+
+- **Switching views** moves the camera in one smooth 1.4 s ease (slow, fast, slow). Between Globe or Horizon and Flat, the globe unrolls into the flat map (and rolls back) in step with the camera, so it reads as one object changing shape rather than a cut.
+- **Springy drag:** drag freely, but let go after pulling the Philippines too far away and the map bounces back to it with a small overshoot, like a spring. Too far means more than 30° off in Globe, outside the middle 70% of the screen in Flat, and any drag at all in Horizon, which always settles back to its framing. A short drag stays where it was left, and zoom is kept.
+
 ## Look
 
 - **Background:** near-black space (`--bg`), with a faint blue glow where the globe sits. Dark keeps screen recordings punchy on phones.
